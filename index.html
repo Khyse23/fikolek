@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Fikołek – Podwórko Terapii i Rozwoju</title>
+
+<style>
+:root{
+    --primary:#6b7280;
+    --secondary:#9ca3af;
+    --accent:#c8a24a;
+
+    --bg:#e9ecef;        /* mniej bieli - ciepła szarość */
+    --surface:#f3f1ec;   /* delikatny beż */
+    --card:#f7f5f0;      /* miękkie tło kart */
+    --dark:#111827;
+}
+
+/* RESET */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', Arial, sans-serif;
+}
+
+body{
+    background:var(--bg);
+    color:var(--dark);
+    overflow-x:hidden;
+}
+
+/* NAV */
+header{
+    position:sticky;
+    top:0;
+    z-index:1000;
+    background:#f0f0f0;
+    box-shadow:0 4px 20px rgba(0,0,0,0.05);
+}
+
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 6%;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-weight:700;
+    color:var(--primary);
+}
+
+.nav-links{
+    display:flex;
+    gap:18px;
+}
+
+.nav-links a{
+    color:var(--dark);
+    text-decoration:none;
+    font-weight:500;
+}
+
+.nav-links a:hover{
+    color:var(--accent);
+}
+
+/* HAMBURGER */
+.hamburger{
+    display:none;
+    flex-direction:column;
+    gap:4px;
+    cursor:pointer;
+}
+
+.hamburger span{
+    width:25px;
+    height:3px;
+    background:var(--dark);
+}
+
+/* HERO */
+.hero{
+    background:linear-gradient(120deg, #6b7280, #8f96a3);
+    color:white;
+    padding:100px 6%;
+}
+
+.hero h1{
+    font-size:clamp(28px,4vw,44px);
+}
+
+.hero p{
+    max-width:650px;
+    opacity:0.9;
+    margin-top:10px;
+}
+
+.btn{
+    display:inline-block;
+    margin-top:20px;
+    background:var(--accent);
+    padding:12px 22px;
+    border-radius:30px;
+    color:#111;
+    font-weight:600;
+}
+
+/* SECTIONS */
+section{
+    padding:80px 6%;
+    opacity:0;
+    transform:translateY(30px);
+    transition:0.7s;
+}
+
+section.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+.section-title{
+    font-size:26px;
+    margin-bottom:20px;
+    color:var(--primary);
+}
+
+/* INFO BOX */
+.info{
+    background:var(--surface);
+    padding:30px;
+    border-radius:16px;
+    box-shadow:0 8px 25px rgba(0,0,0,0.05);
+}
+
+/* CARDS */
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:15px;
+}
+
+.card{
+    background:var(--card);
+    padding:22px;
+    border-radius:16px;
+    border-left:4px solid var(--accent);
+    box-shadow:0 8px 20px rgba(0,0,0,0.04);
+}
+
+/* CONTACT */
+.contact{
+    background:#6b7280;
+    color:white;
+}
+
+input, textarea{
+    width:100%;
+    padding:12px;
+    margin:8px 0;
+    border:none;
+    border-radius:10px;
+    background:#f5f5f5;
+}
+
+button{
+    background:var(--accent);
+    border:none;
+    padding:12px 22px;
+    border-radius:25px;
+    font-weight:600;
+    cursor:pointer;
+}
+
+/* FOOTER */
+footer{
+    text-align:center;
+    padding:20px;
+    background:#1f2937;
+    color:white;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+    .nav-links{
+        display:none;
+        position:absolute;
+        right:6%;
+        top:70px;
+        background:#f0f0f0;
+        flex-direction:column;
+        padding:15px;
+        border-radius:12px;
+        box-shadow:0 10px 25px rgba(0,0,0,0.1);
+    }
+
+    .nav-links.active{
+        display:flex;
+    }
+
+    .hamburger{
+        display:flex;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="navbar">
+
+    <div class="logo">
+        <svg width="38" height="38" viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="45" fill="#6b7280"/>
+            <circle cx="50" cy="50" r="30" fill="#9ca3af"/>
+            <circle cx="35" cy="40" r="6" fill="white"/>
+            <circle cx="65" cy="40" r="6" fill="white"/>
+            <path d="M35 65 Q50 80 65 65" stroke="white" stroke-width="5" fill="none"/>
+        </svg>
+        Fikołek
+    </div>
+
+    <div class="nav-links" id="menu">
+        <a href="#si">SI</a>
+        <a href="#diagnoza">Diagnoza</a>
+        <a href="#kontakt">Kontakt</a>
+    </div>
+
+    <div class="hamburger" onclick="toggleMenu()">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+</div>
+</header>
+
+<section class="hero">
+    <div>
+        <h1>Podwórko Terapii i Rozwoju</h1>
+        <p>Delikatna, nowoczesna terapia SI i diagnoza w spokojnym, przyjaznym środowisku dla dzieci.</p>
+        <a class="btn" href="#kontakt">Umów wizytę</a>
+    </div>
+</section>
+
+<section id="si">
+    <h2 class="section-title">Integracja Sensoryczna</h2>
+    <div class="info">
+        Prawidłowe przetwarzanie bodźców zmysłowych wpływa na rozwój, koncentrację i emocje dziecka.
+    </div>
+</section>
+
+<section>
+    <h2 class="section-title">Obszary wsparcia</h2>
+    <div class="cards">
+        <div class="card">Trudności sensoryczne</div>
+        <div class="card">Koordynacja ruchowa</div>
+        <div class="card">Koncentracja</div>
+        <div class="card">Komunikacja</div>
+    </div>
+</section>
+
+<section id="diagnoza">
+    <h2 class="section-title">Diagnoza SI</h2>
+    <div class="info">
+        Wywiad, obserwacja i testy diagnostyczne. Po diagnozie – indywidualne zalecenia.
+    </div>
+</section>
+
+<section id="kontakt" class="contact">
+    <h2 class="section-title" style="color:white;">Kontakt</h2>
+
+    <form>
+        <input type="text" placeholder="Imię i nazwisko">
+        <input type="email" placeholder="E-mail">
+        <input type="tel" placeholder="Telefon">
+        <textarea rows="5" placeholder="Wiadomość"></textarea>
+        <button>Wyślij</button>
+    </form>
+</section>
+
+<footer>
+© 2026 Fikołek – Podwórko Terapii i Rozwoju
+</footer>
+
+<script>
+function toggleMenu(){
+    document.getElementById("menu").classList.toggle("active");
+}
+
+const sections=document.querySelectorAll("section");
+
+const observer=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+        if(e.isIntersecting){
+            e.target.classList.add("show");
+        }
+    });
+},{threshold:0.15});
+
+sections.forEach(s=>observer.observe(s));
+</script>
+
+</body>
+</html>
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:Arial,sans-serif;background:#f5fbfb;color:#233}
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 8%;background:#fff}
+nav ul{display:flex;gap:20px;list-style:none}
+.hero{background:linear-gradient(135deg,#0ea5a8,#77d6d5);color:#fff;padding-bottom:80px}
+.hero-content{padding:80px 8%}
+.hero h2{font-size:54px;margin-bottom:20px}
+.hero p{font-size:20px;max-width:600px}
+.btn{display:inline-block;margin-top:25px;padding:14px 28px;background:#fff;color:#0ea5a8;border-radius:30px;font-weight:bold}
+.container{width:min(1100px,90%);margin:60px auto}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:25px}
+.card{background:#fff;border-radius:18px;padding:25px;box-shadow:0 10px 25px rgba(0,0,0,.08)}
+footer{text-align:center;padding:40px;background:#0b7c80;color:#fff;margin-top:50px}
